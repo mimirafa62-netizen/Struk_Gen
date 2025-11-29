@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Belanja Generator</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        .item-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            flex: 2;
+        }
+        
+        .item-qty, .item-price {
+            flex: 1;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-group .btn {
+            flex: 1;
+        }
+        
+        /* Struk Preview */
+        .struk-preview {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .struk-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .struk-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .struk-header p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .divider {
+            border-top: 1px dashed #333;
+            margin: 15px 0;
+        }
+        
+        .struk-detail {
+            margin-bottom: 15px;
+        }
+        
+        .struk-detail p {
+            margin-bottom: 5px;
+        }
+        
+        .struk-items {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        .struk-items th {
+            text-align: left;
+            padding: 8px 5px;
+            border-bottom: 1px dashed #333;
+        }
+        
+        .struk-items td {
+            padding: 8px 5px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .struk-totals {
+            margin-bottom: 15px;
+        }
+        
+        .struk-totals p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .struk-payment {
+            margin-bottom: 15px;
+        }
+        
+        .struk-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .contact-info {
+            margin-top: 15px;
+        }
+        
+        .contact-info a {
+            color: var(--light-color);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Tambahkan di bagian CSS struk preview */
+        .struk-preview {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        /* Untuk memastikan struk terlihat baik saat di-print dan di-download */
+        .struk-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        .struk-header p {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        .struk-detail p,
+        .struk-totals p,
+        .struk-payment p,
+        .struk-footer p {
+            color: black;
+            margin-bottom: 3px;
+        }
+
+        .struk-items {
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .struk-items th,
+        .struk-items td {
+            padding: 3px 2px;
+        }
+
+        /* Tambahkan di CSS untuk memastikan PDF terlihat baik */
+        .struk-preview {
+            background-color: white !important;
+            color: black !important;
+        }
+
+        .struk-preview * {
+            color: black !important;
+            background-color: transparent !important;
+        }
+        
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .item-row {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Tambahkan di bagian CSS - setelah responsive design */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            .preview-section,
+            .preview-section * {
+                visibility: visible;
+            }
+            
+            .preview-section {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+            }
+            
+            .btn-group {
+                display: none !important;
+            }
+            
+            .section-title {
+                display: none !important;
+            }
+            
+            .struk-preview {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Struk Belanja Generator</h1>
+            <p>Buat struk belanja profesional dengan mudah dan cepat</p>
+            <p>Informasi: Untuk fitur Download PDF masih dalam tahap perbaikan</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="form-section">
+                <h2 class="section-title">Data Transaksi</h2>
+                
+                <div class="form-group">
+                    <label for="storeName">Nama Toko</label>
+                    <input type="text" id="storeName" placeholder="Masukkan nama toko" value="Masukkan Nama Toko Di sini ...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="storeAddress">Alamat & Keterangan Toko</label>
+                    <textarea id="storeAddress" rows="3" placeholder="Masukkan alamat dan keterangan toko">Masukkan Alamat Toko ...
+Telp: 08123456789 | Buka: 08:00 - 20:00</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerId">ID/Nama Pelanggan</label>
+                    <input type="text" id="customerId" placeholder="Masukkan ID atau nama pelanggan" value="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="transactionDate">Tanggal Transaksi</label>
+                    <input type="text" id="transactionDate" placeholder="Masukkan tanggal transaksi">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cashierName">Nama Kasir</label>
+                    <input type="text" id="cashierName" placeholder="Masukkan nama kasir" value="">
+                </div>
+                
+                <h3 class="section-title">Item Belanja</h3>
+                
+                <div id="itemsContainer">
+                    <div class="item-row">
+                        <input type="text" class="item-name" placeholder="Nama Item" value="">
+                        <input type="number" class="item-qty" placeholder="Qty" value="" min="1">
+                        <input type="number" class="item-price" placeholder="Harga" value="" min="0">
+                    </div>
+                    <div class="item-row">
+                        <input type="text" class="item-name" placeholder="Nama Item" value="">
+                        <input type="number" class="item-qty" placeholder="Qty" value="" min="1">
+                        <input type="number" class="item-price" placeholder="Harga" value="" min="0">
+                    </div>
+                    <div class="item-row">
+                        <input type="text" class="item-name" placeholder="Nama Item" value="">
+                        <input type="number" class="item-qty" placeholder="Qty" value="" min="1">
+                        <input type="number" class="item-price" placeholder="Harga" value="" min="0">
+                    </div>
+                </div>
+                
+                <button id="addItem" class="btn btn-primary">Tambah Item</button>
+                
+                <div class="form-group">
+                    <label for="paymentMethod">Metode Pembayaran</label>
+                    <select id="paymentMethod">
+                        <option value="tunai">Tunai</option>
+                        <option value="kartu">Kartu Debit/Kredit</option>
+                        <option value="e-wallet">E-Wallet</option>
+                        <option value="transfer">Transfer Bank</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amountPaid">Jumlah Bayar (Rp)</label>
+                    <input type="number" id="amountPaid" placeholder="Masukkan jumlah bayar" value="masukkan nominal bayar" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="additionalInfo">Informasi Tambahan</label>
+                    <textarea id="additionalInfo" rows="3" placeholder="Masukkan informasi tambahan (opsional)">Terima kasih atas kunjungan Anda. Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan.</textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button id="generateStruk" class="btn btn-success">Generate Struk</button>
+                    <button id="resetForm" class="btn btn-danger">Reset Form</button>
+                </div>
+            </section>
+            
+            <section class="preview-section">
+                <h2 class="section-title">Pratinjau Struk</h2>
+                <div class="struk-preview" id="strukPreview">
+                    <!-- Struk akan ditampilkan di sini -->
+                </div>
+                <div class="btn-group">
+                    <button id="printStruk" class="btn btn-primary">Cetak Struk</button>
+                    <button id="downloadStruk" class="btn btn-success">Download sebagai PDF</button>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 by Didan Arisdya A P | All Rights Reserved</p>
+            <div class="contact-info">
+                <p>Kritik dan Saran:</p>
+                <a href="mailto:didanarisdyaanggapratama2004@mail.ugm.ac.id">Kirim pesan melalui Email</a> | 
+                <a href="https://wa.me/6285602321009?text=Halo%20saya%20ingin%20bertanya" target="_blank"> Chat via WhatsApp</a>
+
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tanggal transaksi otomatis
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('transactionDate').value = now.toLocaleDateString('id-ID', options);
+            
+            // Tambah item baru
+            document.getElementById('addItem').addEventListener('click', function() {
+                const itemsContainer = document.getElementById('itemsContainer');
+                const newItemRow = document.createElement('div');
+                newItemRow.className = 'item-row';
+                newItemRow.innerHTML = `
+                    <input type="text" class="item-name" placeholder="Nama Item">
+                    <input type="number" class="item-qty" placeholder="Qty" value="1" min="1">
+                    <input type="number" class="item-price" placeholder="Harga" value="0" min="0">
+                `;
+                itemsContainer.appendChild(newItemRow);
+            });
+            
+            // Generate struk
+            document.getElementById('generateStruk').addEventListener('click', generateStruk);
+            
+            // Reset form
+            document.getElementById('resetForm').addEventListener('click', function() {
+                if(confirm('Apakah Anda yakin ingin mereset semua data?')) {
+                    document.querySelectorAll('input, textarea').forEach(element => {
+                        if(element.id !== 'transactionDate') {
+                            element.value = '';
+                        }
+                    });
+                    document.getElementById('storeName').value = 'TOKO MAKMUR SEJAHTERA';
+                    document.getElementById('customerId').value = 'Pelanggan Umum';
+                    document.getElementById('cashierName').value = 'Budi Santoso';
+                    document.getElementById('amountPaid').value = '400000';
+                    
+                    const itemsContainer = document.getElementById('itemsContainer');
+                    itemsContainer.innerHTML = '';
+                    
+                    // Tambahkan 3 item kosong
+                    for(let i = 0; i < 3; i++) {
+                        const newItemRow = document.createElement('div');
+                        newItemRow.className = 'item-row';
+                        newItemRow.innerHTML = `
+                            <input type="text" class="item-name" placeholder="Nama Item">
+                            <input type="number" class="item-qty" placeholder="Qty" value="0" min="1">
+                            <input type="number" class="item-price" placeholder="Harga" value="0" min="0">
+                        `;
+                        itemsContainer.appendChild(newItemRow);
+                    }
+                    
+                    generateStruk();
+                }
+            });
+            
+            // Cetak struk
+            document.getElementById('printStruk').addEventListener('click', function() {
+                window.print();
+            });
+            
+           // Download struk sebagai PDF - Fixed Scale Version
+            document.getElementById('downloadStruk').addEventListener('click', function() {
+                const element = document.getElementById('strukPreview');
+                
+                const originalText = this.textContent;
+                this.textContent = 'Generating PDF...';
+                this.disabled = true;
+                
+                // Hitung dimensi yang tepat
+                const elementWidth = element.scrollWidth;
+                const elementHeight = element.scrollHeight;
+                
+                // Gunakan dom-to-image dengan pengaturan yang lebih baik
+                domtoimage.toPng(element, {
+                    width: elementWidth * 3, // Scale 3x untuk kualitas lebih baik
+                    height: elementHeight * 3,
+                    style: {
+                        transform: 'scale(3)',
+                        transformOrigin: 'top left',
+                        backgroundColor: '#ffffff'
+                    },
+                    quality: 1,
+                    bgcolor: '#ffffff'
+                })
+                .then(function(dataUrl) {
+                    // Buat PDF dengan format yang sesuai untuk struk
+                    const pdf = new jspdf.jsPDF({
+                        orientation: 'portrait',
+                        unit: 'mm',
+                        format: [80, elementHeight * 0.5] // Sesuaikan tinggi dengan konten
+                    });
+                    
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    
+                    // Hitung ukuran gambar agar pas dengan halaman
+                    const imgWidth = pageWidth - 4; // Beri margin 2mm kiri-kanan
+                    const imgHeight = (elementHeight * imgWidth) / elementWidth;
+                    
+                    // Tambahkan gambar ke PDF
+                    pdf.addImage(dataUrl, 'PNG', 2, 2, imgWidth, imgHeight);
+                    pdf.save('struk-belanja.pdf');
+                    
+                    // Kembalikan tombol
+                    this.textContent = originalText;
+                    this.disabled = false;
+                }.bind(this))
+                .catch(function(error) {
+                    console.error('Error:', error);
+                    this.textContent = 'Error! Coba Lagi';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                }.bind(this));
+            });
+            
+            // Fungsi untuk generate struk
+            function generateStruk() {
+                const storeName = document.getElementById('storeName').value || 'NAMA TOKO';
+                const storeAddress = document.getElementById('storeAddress').value || 'Alamat toko';
+                const customerId = document.getElementById('customerId').value || 'Pelanggan Umum';
+                const transactionDate = document.getElementById('transactionDate').value || new Date().toLocaleDateString('id-ID');
+                const cashierName = document.getElementById('cashierName').value || 'Kasir';
+                const paymentMethod = document.getElementById('paymentMethod').value;
+                const amountPaid = parseFloat(document.getElementById('amountPaid').value) || 0;
+                const additionalInfo = document.getElementById('additionalInfo').value || '';
+                
+                // Ambil data item
+                const itemRows = document.querySelectorAll('.item-row');
+                let items = [];
+                let subtotal = 0;
+                
+                itemRows.forEach(row => {
+                    const name = row.querySelector('.item-name').value;
+                    const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                    const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                    const total = qty * price;
+                    
+                    if(name && qty > 0 && price > 0) {
+                        items.push({ name, qty, price, total });
+                        subtotal += total;
+                    }
+                });
+                
+                // Hitung total dan kembalian
+                const tax = 0; // Pajak bisa ditambahkan jika diperlukan
+                const total = subtotal + tax;
+                const change = amountPaid - total;
+                
+                // Format mata uang
+                const formatRupiah = (number) => {
+                    return new Intl.NumberFormat('id-ID', {
+                        style: 'currency',
+                        currency: 'IDR',
+                        minimumFractionDigits: 0
+                    }).format(number);
+                };
+                
+                // Buat HTML untuk struk
+                let strukHTML = `
+                    <div class="struk-header">
+                        <h1>${storeName}</h1>
+                        <p>${storeAddress.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="struk-detail">
+                        <p><strong>Pelanggan:</strong> ${customerId}</p>
+                        <p><strong>Tanggal:</strong> ${transactionDate}</p>
+                        <p><strong>Kasir:</strong> ${cashierName}</p>
+                    </div>
+                    <div class="divider"></div>
+                    <table class="struk-items">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th class="text-right">Harga</th>
+                                <th class="text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                items.forEach(item => {
+                    strukHTML += `
+                        <tr>
+                            <td>${item.name}</td>
+                            <td>${item.qty}</td>
+                            <td class="text-right">${formatRupiah(item.price)}</td>
+                            <td class="text-right">${formatRupiah(item.total)}</td>
+                        </tr>
+                    `;
+                });
+                
+                strukHTML += `
+                        </tbody>
+                    </table>
+                    <div class="divider"></div>
+                    <div class="struk-totals">
+                        <p><span>Subtotal:</span> <span>${formatRupiah(subtotal)}</span></p>
+                        <p><span>Pajak:</span> <span>${formatRupiah(tax)}</span></p>
+                        <p><strong><span>Total:</span> <span>${formatRupiah(total)}</span></strong></p>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="struk-payment">
+                        <p><strong>Metode Bayar:</strong> ${paymentMethod.charAt(0).toUpperCase() + paymentMethod.slice(1)}</p>
+                        <p><strong>Jumlah Bayar:</strong> ${formatRupiah(amountPaid)}</p>
+                        <p><strong>Kembalian:</strong> ${formatRupiah(change)}</p>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="struk-footer">
+                        <p>Terima kasih telah berbelanja di ${storeName}</p>
+                        <p>${additionalInfo.replace(/\n/g, '<br>')}</p>
+                        <p>Untuk kritik dan saran hubungi: 0812-3456-7890</p>
+                    </div>
+                `;
+                
+                document.getElementById('strukPreview').innerHTML = strukHTML;
+            }
+            
+            // Generate struk pertama kali
+            generateStruk();
+        });
+    </script>
+</body>
+</html>
